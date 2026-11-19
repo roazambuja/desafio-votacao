@@ -45,6 +45,11 @@ public class GlobalExceptionHandler {
         return resposta(HttpStatus.BAD_REQUEST, "Dados inválidos", List.of(campo));
     }
 
+    @ExceptionHandler(SessaoEncerradaException.class)
+    public ResponseEntity<ErroPadrao> tratarSessaoEncerrada(SessaoEncerradaException ex) {
+        return resposta(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
+    }
+
     private ResponseEntity<ErroPadrao> resposta(HttpStatus status, String mensagem) {
         return resposta(status, mensagem, null);
     }
